@@ -1,0 +1,1061 @@
+/* ==========================================================================
+   Graveyard Habits — global stylesheet
+   Palette: near-black #12100e, moss green #1e3326, faded purple #2b2140,
+            candle orange #e67e22, bone cream #ede6d6, ghost white #f5f5f0,
+            Santa red #c0392b (accents only)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Custom properties (design tokens)
+   -------------------------------------------------------------------------- */
+:root {
+  --near-black:    #12100e;
+  --moss-green:    #1e3326;
+  --faded-purple:  #2b2140;
+  --candle-orange: #e67e22;
+  --bone-cream:    #ede6d6;
+  --ghost-white:   #f5f5f0;
+  --santa-red:     #c0392b;
+
+  /* Derived */
+  --text-primary:   var(--bone-cream);
+  --text-muted:     #a09888;
+  --border-subtle:  rgba(237, 230, 214, 0.12);
+  --focus-ring:     var(--candle-orange);
+
+  /* Tombstone glow */
+  --tomb-glow: rgba(230, 126, 34, 0.25);
+
+  /* Typography stacks */
+  --font-heading: Georgia, 'Times New Roman', 'Palatino Linotype', Palatino, serif;
+  --font-body:    system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+   Reset / base
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--near-black);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  min-height: 100dvh;
+}
+
+/* Screen-reader only utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Visible focus outline — never rely on colour alone */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   App shell
+   -------------------------------------------------------------------------- */
+.app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+.app-header {
+  background: linear-gradient(180deg, #0a0908 0%, var(--near-black) 100%);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 2rem 0 1.25rem;
+  text-align: center;
+}
+
+.app-header-inner {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.app-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  font-weight: 700;
+  color: var(--ghost-white);
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  text-shadow: 0 0 24px rgba(230, 126, 34, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.app-title-ghost {
+  font-size: 0.85em;
+}
+
+.app-subtitle {
+  margin-top: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+}
+
+/* --------------------------------------------------------------------------
+   Bad-format data warning
+   -------------------------------------------------------------------------- */
+.app-bad-format {
+  background: rgba(192, 57, 43, 0.15);
+  border: 1px solid var(--santa-red);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.app-bad-format p {
+  flex: 1 1 200px;
+  font-size: 0.9rem;
+  color: var(--bone-cream);
+}
+
+.app-bad-format-reset,
+.app-bad-format-dismiss {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: 1px solid;
+  font-size: 0.875rem;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.app-bad-format-reset {
+  background: var(--santa-red);
+  border-color: var(--santa-red);
+  color: var(--ghost-white);
+}
+
+.app-bad-format-dismiss {
+  background: transparent;
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.app-bad-format-reset:hover { filter: brightness(1.15); }
+.app-bad-format-dismiss:hover { color: var(--bone-cream); }
+
+/* --------------------------------------------------------------------------
+   Add-habit wrapper
+   -------------------------------------------------------------------------- */
+.app-add-habit {
+  padding: 1.25rem 0 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Tab bar
+   -------------------------------------------------------------------------- */
+.app-tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 2px solid var(--border-subtle);
+  margin-top: 0.75rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.app-tabs::-webkit-scrollbar { display: none; }
+
+.app-tab {
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+  flex-shrink: 0;
+}
+
+.app-tab:hover { color: var(--bone-cream); }
+
+.app-tab--active {
+  color: var(--candle-orange);
+  border-bottom-color: var(--candle-orange);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Main content area
+   -------------------------------------------------------------------------- */
+.app-main {
+  padding-top: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.app-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  padding: 2rem 0 0;
+  border-top: 1px solid var(--border-subtle);
+  margin-top: 3rem;
+}
+
+.app-footer-btn {
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.app-footer-btn:hover {
+  color: var(--bone-cream);
+  border-color: rgba(237, 230, 214, 0.3);
+}
+
+.app-footer-btn--clear:hover {
+  color: var(--santa-red);
+  border-color: var(--santa-red);
+}
+
+/* --------------------------------------------------------------------------
+   Garden
+   -------------------------------------------------------------------------- */
+.garden {
+  /* padding handled by app-main */
+}
+
+.garden-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 2.5rem 1.5rem;
+  padding-bottom: 2rem;
+}
+
+/* Empty state */
+.garden--empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem 1rem;
+}
+
+.garden-empty-ghost {
+  animation: ghost-float 3s ease-in-out infinite;
+}
+
+.garden-empty-msg {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  text-align: center;
+  max-width: 320px;
+}
+
+/* --------------------------------------------------------------------------
+   Tombstone card
+   -------------------------------------------------------------------------- */
+.tomb-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 56px; /* space for ghost floating above */
+  user-select: none;
+}
+
+/* Ghost above the stone */
+.tomb-ghost {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: ghost-float 3s ease-in-out infinite;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tomb-ghost--dimmed {
+  animation: ghost-float-dim 4s ease-in-out infinite;
+}
+
+/* Tombstone shape */
+.tomb-stone {
+  width: 100%;
+  min-height: 110px;
+  border-radius: 50% 50% 4px 4px / 30% 30% 4px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 1rem 0.75rem 1.25rem;
+  box-shadow:
+    0 4px 20px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(255,255,255,0.08),
+    0 0 0 1px rgba(0,0,0,0.3);
+  transition: box-shadow 0.3s;
+}
+
+.tomb-card--done .tomb-stone {
+  box-shadow:
+    0 4px 24px var(--tomb-glow),
+    inset 0 1px 0 rgba(255,255,255,0.1),
+    0 0 0 1px rgba(230,126,34,0.3);
+}
+
+.tomb-stone-icon {
+  color: var(--bone-cream);
+  opacity: 0.9;
+  display: flex;
+  align-items: center;
+}
+
+.tomb-stone-name {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  color: var(--bone-cream);
+  text-align: center;
+  word-break: break-word;
+  line-height: 1.25;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.tomb-stone-line {
+  width: 60%;
+  height: 1px;
+  background: rgba(237, 230, 214, 0.25);
+  border-radius: 1px;
+  margin-top: 0.25rem;
+}
+
+/* Plants */
+.tomb-plants {
+  display: flex;
+  justify-content: center;
+  margin-top: -4px;
+  pointer-events: none;
+}
+
+/* Fireflies */
+.tomb-fireflies {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.firefly {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--candle-orange);
+  box-shadow: 0 0 6px 2px rgba(230, 126, 34, 0.7);
+  animation: firefly-drift 4s ease-in-out infinite;
+}
+
+.firefly--1 { left: 20%; top: 40%; animation-delay: 0s; }
+.firefly--2 { left: 70%; top: 30%; animation-delay: 1.3s; }
+.firefly--3 { left: 50%; top: 55%; animation-delay: 2.6s; }
+
+/* Streak */
+.tomb-streak {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  margin-top: 0.4rem;
+}
+
+.tomb-streak-num {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--candle-orange);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.tomb-streak-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Wilted state: dim the number too */
+.tomb-card--wilted .tomb-streak-num {
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Today list
+   -------------------------------------------------------------------------- */
+.today {
+  /* inherits app-main padding */
+}
+
+.today-heading {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--ghost-white);
+  margin-bottom: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.today-empty {
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.today-empty-msg {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.today-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.today-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  transition: background 0.2s, border-color 0.2s;
+  min-height: 44px;
+}
+
+.today-item--done {
+  background: rgba(230, 126, 34, 0.08);
+  border-color: rgba(230, 126, 34, 0.25);
+}
+
+.today-item-swatch {
+  width: 14px;
+  height: 32px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.today-item-name {
+  flex: 1;
+  font-size: 0.95rem;
+  color: var(--bone-cream);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.today-item-status {
+  font-size: 0.8rem;
+  color: var(--candle-orange);
+  min-width: 3rem;
+  text-align: right;
+}
+
+.today-checkin-btn {
+  min-height: 44px;
+  min-width: 80px;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.today-checkin-btn:hover {
+  background: rgba(230, 126, 34, 0.1);
+  color: var(--candle-orange);
+  border-color: var(--candle-orange);
+}
+
+.today-checkin-btn--done {
+  background: rgba(230, 126, 34, 0.15);
+  color: var(--candle-orange);
+  border-color: rgba(230, 126, 34, 0.4);
+}
+
+.today-checkin-btn--done:hover {
+  background: rgba(192, 57, 43, 0.15);
+  color: var(--santa-red);
+  border-color: var(--santa-red);
+}
+
+/* --------------------------------------------------------------------------
+   Stats view
+   -------------------------------------------------------------------------- */
+.stats-heading {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--ghost-white);
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.02em;
+}
+
+.stats-subheading {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--bone-cream);
+  margin: 1.5rem 0 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.stats-empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.stats-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.stats-card {
+  flex: 1 1 140px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.stats-card-value {
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  color: var(--candle-orange);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stats-card-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
+.stats-habit-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.stats-habit-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  min-height: 44px;
+}
+
+.stats-habit-swatch {
+  width: 12px;
+  height: 28px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.stats-habit-name {
+  flex: 1;
+  font-size: 0.9rem;
+  color: var(--bone-cream);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stats-habit-streak {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.stats-habit-streak-num {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--candle-orange);
+  font-weight: 700;
+}
+
+.stats-habit-streak-current {
+  color: var(--ghost-white);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   Add habit form
+   -------------------------------------------------------------------------- */
+.add-habit-form {
+  /* wrapper */
+}
+
+.add-habit-form--full {
+  text-align: center;
+  padding: 0.75rem;
+}
+
+.add-habit-full-msg {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.add-habit-open-btn {
+  display: block;
+  min-height: 44px;
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  border: 1px dashed var(--candle-orange);
+  background: transparent;
+  color: var(--candle-orange);
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: background 0.2s;
+  width: 100%;
+}
+
+.add-habit-open-btn:hover {
+  background: rgba(230, 126, 34, 0.08);
+}
+
+.add-habit-fields {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.add-habit-heading {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--ghost-white);
+  letter-spacing: 0.02em;
+}
+
+.add-habit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  border: none;
+  padding: 0;
+}
+
+.add-habit-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.add-habit-input {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  color: var(--bone-cream);
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  transition: border-color 0.2s;
+}
+
+.add-habit-input:focus {
+  border-color: var(--candle-orange);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(230, 126, 34, 0.25);
+}
+
+.add-habit-input[aria-invalid='true'] {
+  border-color: var(--santa-red);
+}
+
+.add-habit-charcount {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  align-self: flex-end;
+}
+
+.add-habit-error {
+  color: var(--santa-red);
+  font-size: 0.875rem;
+  padding: 0.4rem 0;
+}
+
+/* Icon picker */
+.add-habit-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+  gap: 0.4rem;
+}
+
+.add-habit-icon-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.4rem 0.25rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  cursor: pointer;
+  min-height: 44px;
+  justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.add-habit-icon-opt:hover {
+  background: rgba(230, 126, 34, 0.08);
+  color: var(--bone-cream);
+}
+
+.add-habit-icon-opt--selected {
+  background: rgba(230, 126, 34, 0.15);
+  border-color: var(--candle-orange);
+  color: var(--candle-orange);
+}
+
+.add-habit-icon-label {
+  font-size: 0.65rem;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 60px;
+}
+
+/* Colour picker */
+.add-habit-color-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.add-habit-color-opt {
+  cursor: pointer;
+}
+
+.add-habit-color-swatch {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.add-habit-color-opt--selected .add-habit-color-swatch {
+  border-color: var(--bone-cream);
+  transform: scale(1.15);
+}
+
+.add-habit-color-opt:hover .add-habit-color-swatch {
+  border-color: var(--text-muted);
+}
+
+/* Form actions */
+.add-habit-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.add-habit-submit-btn,
+.add-habit-cancel-btn {
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  border-radius: 7px;
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  cursor: pointer;
+  flex: 1 1 120px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.add-habit-submit-btn {
+  background: var(--candle-orange);
+  border: 1px solid var(--candle-orange);
+  color: var(--near-black);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.add-habit-submit-btn:hover { filter: brightness(1.1); }
+
+.add-habit-cancel-btn {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.add-habit-cancel-btn:hover {
+  color: var(--bone-cream);
+  border-color: rgba(237, 230, 214, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   Ghost guide
+   -------------------------------------------------------------------------- */
+.ghost-guide {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: var(--faded-purple);
+  border: 1px solid rgba(245, 245, 240, 0.2);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin: 0.75rem 0;
+  max-width: 400px;
+  position: relative;
+  pointer-events: auto;
+  z-index: 10;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+}
+
+.ghost-guide-ghost {
+  flex-shrink: 0;
+  animation: ghost-float 3s ease-in-out infinite;
+}
+
+.ghost-guide-bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.ghost-guide-text {
+  font-size: 0.9rem;
+  color: var(--bone-cream);
+  line-height: 1.45;
+}
+
+.ghost-guide-dismiss {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  background: var(--candle-orange);
+  border: none;
+  border-radius: 6px;
+  color: var(--near-black);
+  font-size: 0.875rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.ghost-guide-dismiss:hover { filter: brightness(1.1); }
+
+/* --------------------------------------------------------------------------
+   Animations
+   -------------------------------------------------------------------------- */
+
+/* Ghost floating */
+@keyframes ghost-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes ghost-float-dim {
+  0%, 100% { transform: translateY(0) translateX(-50%); opacity: 0.3; }
+  50%       { transform: translateY(-4px) translateX(-50%); opacity: 0.2; }
+}
+
+/* Fireflies drifting */
+@keyframes firefly-drift {
+  0%   { transform: translate(0, 0);     opacity: 0;   }
+  20%  { opacity: 1; }
+  50%  { transform: translate(12px, -14px); opacity: 0.9; }
+  80%  { opacity: 1; }
+  100% { transform: translate(-8px, 8px);  opacity: 0;   }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .tomb-ghost,
+  .garden-empty-ghost,
+  .ghost-guide-ghost {
+    animation: none;
+  }
+  .firefly {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* Ghost guide ghost: override translateX for non-dimmed */
+.tomb-ghost:not(.tomb-ghost--dimmed) {
+  animation-name: ghost-float-normal;
+}
+
+@keyframes ghost-float-normal {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(-8px); }
+}
+
+/* --------------------------------------------------------------------------
+   Responsive breakpoints
+   -------------------------------------------------------------------------- */
+
+/* 360px — single column, everything stacked */
+@media (max-width: 479px) {
+  .app {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .app-title {
+    font-size: 1.5rem;
+  }
+
+  .garden-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1rem;
+  }
+
+  .today-item {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .today-item-name {
+    white-space: normal;
+    min-width: 0;
+  }
+
+  .today-checkin-btn {
+    min-width: 70px;
+  }
+
+  .stats-summary {
+    flex-direction: column;
+  }
+
+  .add-habit-icon-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .add-habit-actions {
+    flex-direction: column;
+  }
+
+  .app-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .app-footer-btn {
+    text-align: center;
+  }
+
+  .ghost-guide {
+    max-width: 100%;
+  }
+}
+
+/* 480–767px — slightly wider mobile */
+@media (min-width: 480px) and (max-width: 767px) {
+  .garden-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .add-habit-icon-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* 768–1279px — tablet */
+@media (min-width: 768px) {
+  .garden-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+
+  .app-add-habit {
+    max-width: 540px;
+  }
+
+  .add-habit-icon-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* 1280px+ — wide desktop */
+@media (min-width: 1280px) {
+  .garden-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
